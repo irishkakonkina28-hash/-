@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Мозаика — редактор коллажей</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Мозаика">
+        <span class="brand-mark"><i></i><i></i><i></i><i></i></span>
+        <span>мозаика<span class="brand-dot">.</span></span>
+      </a>
+      <div class="project-meta"><span class="status-dot"></span><span id="projectStatus">Новый проект</span></div>
+      <div class="top-actions">
+        <button class="ghost-button" id="clearAllButton" type="button">Очистить</button>
+        <button class="export-button" id="exportButton" type="button"><span>↓</span> Скачать PNG</button>
+      </div>
+    </header>
+
+    <section class="workspace">
+      <aside class="sidebar left-sidebar">
+        <div class="panel-heading">
+          <div><span class="eyebrow">01 / медиа</span><h1>Собери<br><em>своё</em></h1></div>
+          <span class="count-badge" id="imageCount">0</span>
+        </div>
+        <label class="upload-zone" for="fileInput">
+          <span class="upload-icon">＋</span>
+          <strong>Добавить фото</strong>
+          <span>JPG, PNG или WEBP</span>
+          <input id="fileInput" type="file" accept="image/jpeg,image/png,image/webp" multiple />
+        </label>
+        <div class="asset-list" id="assetList">
+          <div class="empty-assets"><span>○</span><p>Загруженные фото<br>появятся здесь</p></div>
+        </div>
+        <div class="tip-box"><span class="tip-icon">✦</span><p>Выбери фото на холсте, чтобы менять его размер и положение.</p></div>
+      </aside>
+
+      <section class="canvas-area">
+        <div class="canvas-toolbar">
+          <div class="toolbar-group"><span class="toolbar-label">Холст</span><button class="size-button active" data-size="square" type="button">1:1</button><button class="size-button" data-size="portrait" type="button">4:5</button><button class="size-button" data-size="story" type="button">9:16</button></div>
+          <div class="toolbar-group canvas-actions"><button class="icon-button" id="zoomOut" type="button" title="Уменьшить">−</button><span class="zoom-label" id="zoomLabel">100%</span><button class="icon-button" id="zoomIn" type="button" title="Увеличить">＋</button><span class="divider"></span><button class="icon-button" id="fitCanvas" type="button" title="Вписать холст">⌗</button></div>
+        </div>
+        <div class="canvas-stage" id="canvasStage">
+          <div class="canvas-wrap" id="canvasWrap">
+            <canvas id="collageCanvas" width="900" height="900"></canvas>
+            <div class="canvas-empty" id="canvasEmpty"><span class="empty-cross">＋</span><strong>Твоя композиция</strong><small>Добавь изображения, чтобы начать</small></div>
+          </div>
+        </div>
+        <div class="canvas-footer"><span><kbd>⌘</kbd> + клик для выбора</span><span id="canvasHint">Перетаскивай изображения по холсту</span></div>
+      </section>
+
+      <aside class="sidebar right-sidebar">
+        <div class="panel-heading compact"><div><span class="eyebrow">02 / стиль</span><h2>Настройки</h2></div></div>
+        <section class="control-section"><div class="section-title"><span>Фон</span><span class="mono-value" id="backgroundValue">#F4F0E8</span></div><div class="color-row"><button class="swatch active" data-color="#F4F0E8" style="--swatch:#F4F0E8" type="button"></button><button class="swatch" data-color="#101313" style="--swatch:#101313" type="button"></button><button class="swatch" data-color="#D9E8DE" style="--swatch:#D9E8DE" type="button"></button><button class="swatch" data-color="#F0C9B6" style="--swatch:#F0C9B6" type="button"></button><label class="custom-color"><input id="customColor" type="color" value="#F4F0E8" /><span>＋</span></label></div></section>
+        <section class="control-section"><div class="section-title"><span>Сетка</span><span class="mono-value" id="gapValue">16 px</span></div><input class="range-input" id="gapRange" type="range" min="0" max="60" value="16" /></section>
+        <section class="control-section"><div class="section-title"><span>Угол фото</span><span class="mono-value" id="radiusValue">12 px</span></div><input class="range-input" id="radiusRange" type="range" min="0" max="40" value="12" /></section>
+        <section class="selected-section" id="selectedSection"><div class="section-title"><span>Выбрано</span><button class="delete-button" id="deleteButton" type="button">Удалить</button></div><p class="selected-name" id="selectedName">Ничего не выбрано</p><div class="transform-row"><label>Размер <output id="scaleValue">100%</output><input id="scaleRange" type="range" min="30" max="180" value="100" disabled /></label><label>Поворот <output id="rotationValue">0°</output><input id="rotationRange" type="range" min="-20" max="20" value="0" disabled /></label></div></section>
+        <div class="keyboard-note"><span class="key-icon">↗</span><span>Delete — удалить фото<br>колесо — изменить размер</span></div>
+      </aside>
+    </section>
+  </main>
+  <input id="dropInput" type="file" accept="image/jpeg,image/png,image/webp" multiple hidden />
+  <script src="app.js"></script>
+</body>
+</html>
